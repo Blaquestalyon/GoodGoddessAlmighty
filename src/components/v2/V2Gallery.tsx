@@ -9,6 +9,49 @@ import { SpotlightTile, captionFor } from './SpotlightTile';
 type Filter = PortfolioCategory | 'all';
 
 /**
+ * "All" view order. PORTFOLIO is stored grouped by category, which made the
+ * first ~30 tiles read as one ambassador. For "All" we instead:
+ *  1. lead with team shots that show several ambassadors at once, then
+ *  2. rotate through the categories one tile at a time, so no row is
+ *     dominated by a single category (or person).
+ * Category filters keep the stored order. New images added to portfolio.ts
+ * slot into the rotation automatically.
+ */
+const ALL_LEAD = [
+  'events-05.jpg', // tgin crew at the Electric Cab
+  'events-01.jpg', // El Paso Street group
+  'fashion-01.jpg', // New York & Company window
+];
+const ROTATION: PortfolioCategory[] = [
+  'events',
+  'influencer',
+  'fashion',
+  'onsite',
+  'photography',
+  'clientposts',
+];
+
+const ALL_ORDER = (() => {
+  const lead = ALL_LEAD.map((name) => PORTFOLIO.find((p) => p.src.endsWith(`/${name}`))).filter(
+    (p): p is (typeof PORTFOLIO)[number] => Boolean(p),
+  );
+  const leadSrcs = new Set(lead.map((p) => p.src));
+  // Any category not listed in ROTATION still gets included, at the end of each round.
+  const order = [...ROTATION, ...CATEGORIES.map((c) => c.id).filter((id) => !ROTATION.includes(id))];
+  const queues = order.map((id) =>
+    PORTFOLIO.filter((p) => p.category === id && !leadSrcs.has(p.src)),
+  );
+  const rotated: typeof PORTFOLIO = [];
+  while (queues.some((q) => q.length)) {
+    for (const q of queues) {
+      const next = q.shift();
+      if (next) rotated.push(next);
+    }
+  }
+  return [...lead, ...rotated];
+})();
+
+/**
  * SPOTLIGHT gallery — the proof engine.
  * Fixed-aspect tiles (zero CLS), ink matting + shared grade, one caption
  * system (verbatim brand context where portfolio.ts has it), and a fully
@@ -27,7 +70,7 @@ export function V2Gallery() {
   const prevFilter = useRef<Filter>('all');
 
   const items = useMemo(
-    () => (filter === 'all' ? PORTFOLIO : PORTFOLIO.filter((p) => p.category === filter)),
+    () => (filter === 'all' ? ALL_ORDER : PORTFOLIO.filter((p) => p.category === filter)),
     [filter],
   );
 

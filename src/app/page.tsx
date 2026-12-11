@@ -5,6 +5,7 @@ import { Reveal } from '@/components/Reveal';
 import { V2SectionHeader } from '@/components/v2/V2SectionHeader';
 import { SpotlightTile } from '@/components/v2/SpotlightTile';
 import { FeaturedStrip } from '@/components/v2/FeaturedStrip';
+import { BrandRow } from '@/components/v2/BrandRow';
 
 /* Hero frames — items with verbatim brand context lead the page. */
 const HERO_MAIN = PORTFOLIO.find((p) => p.src.endsWith('onsite-18.jpg'))!; // Houston Astros × LoDo
@@ -208,17 +209,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ----------------------- PROOF ----------------------- */}
+      {/* ----------------------- PROOF (hard numbers + brands represented) ----------------------- */}
       <section
         className="pt-12 pb-20 sm:pt-14 sm:pb-24 border-y border-champagne-500/15"
         aria-labelledby="proof-heading"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal as="p" className="v2-eyebrow text-center">
-            How we work
+            By the numbers
           </Reveal>
           <h2 id="proof-heading" className="sr-only">
-            How we work
+            By the numbers
           </h2>
           <ul className="mt-10 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PROOF.map((p, i) => (
@@ -228,13 +229,13 @@ export default function HomePage() {
                 delay={i * 0.05}
                 className="bg-elevated border border-champagne-500/15 rounded-[2px] p-7"
               >
-                <p className="v2-eyebrow !text-[0.65rem]">{p.label}</p>
-                <p className="mt-3 v2-display v2-italic text-xl leading-snug text-ivory-50">
-                  {p.body}
-                </p>
+                <p className="v2-display text-5xl text-gold-hi leading-none">{p.value}</p>
+                <p className="mt-4 v2-eyebrow !text-[0.65rem]">{p.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
               </Reveal>
             ))}
           </ul>
+          <BrandRow className="mt-16 sm:mt-20" />
         </div>
       </section>
 

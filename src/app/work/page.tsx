@@ -3,6 +3,9 @@ import Link from 'next/link';
 import { V2Gallery } from '@/components/v2/V2Gallery';
 import { Reveal } from '@/components/Reveal';
 import { PORTFOLIO } from '@/data/portfolio';
+import { CaseCards } from '@/components/v2/CaseCards';
+import { BrandRow } from '@/components/v2/BrandRow';
+import { V2SectionHeader } from '@/components/v2/V2SectionHeader';
 
 export const metadata: Metadata = {
   title: 'Work',
@@ -28,6 +31,23 @@ export default function WorkPage() {
             A selection of recent activations, fashion showcases, influencer campaigns,
             and editorial work. Filter by discipline below.
           </Reveal>
+        </div>
+      </section>
+
+      <section className="pb-20 sm:pb-24" aria-labelledby="cases-heading">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <V2SectionHeader
+            eyebrow="Case notes"
+            title={
+              <span id="cases-heading">
+                What the work <em className="text-gold-hi">delivered</em>.
+              </span>
+            }
+          />
+          <div className="mt-12">
+            <CaseCards />
+          </div>
+          <BrandRow className="mt-20" />
         </div>
       </section>
 

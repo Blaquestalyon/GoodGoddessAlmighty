@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
 import { V2SectionHeader } from '@/components/v2/V2SectionHeader';
 import { AboutTriptych } from '@/components/v2/AboutTriptych';
+import { FounderSection } from '@/components/v2/FounderSection';
 import { PILLARS, SITE } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Good Goddess Almighty is a boutique brand ambassador and experiential marketing firm — built on training, presentation, and brand-safe representation.',
+    'Good Goddess Almighty is a boutique brand ambassador and experiential marketing firm founded by Vernique Sibert, built on training, presentation, and brand-safe representation.',
   alternates: { canonical: '/about' },
 };
 
@@ -88,6 +89,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Founder */}
+      <FounderSection />
 
       {/* Image triptych — three large frames, reshuffled on every load */}
       <section className="pb-24" aria-hidden="true">

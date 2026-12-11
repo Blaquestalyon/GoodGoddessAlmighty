@@ -248,14 +248,173 @@ export const PULSE = {
 };
 
 /**
- * Qualitative credibility phrases shown on the home page.
- * Easy to swap for hard numbers once Vernique confirms them.
+ * Brands GGA ambassadors have represented. Shown as text wordmarks (no logos,
+ * so no logo-usage permissions needed). Sources: Vernique's CV (2026-12) plus
+ * gallery frames where the caption shows an ambassador working that brand.
+ * Ordered roughly by name recognition.
+ */
+export const BRANDS: string[] = [
+  'Jameson',
+  "Gorton's",
+  'Little Spoon',
+  'Minor Figures',
+  'MaryRuth Organics',
+  'Lucky Energy',
+  'RevAir',
+  'K Beauty Mart',
+  'Tequila Rose',
+  'El Bandido Yankee Tequila',
+  'LoDo',
+  'Lucky Stash',
+  'NUTRL',
+  'Fifty States Vodka',
+  'Gran Malo',
+  'Señorita THC Margaritas',
+  'Chérie Amour',
+  'Hamilton Pool Vineyards',
+];
+
+/**
+ * Home-page proof strip. Hard numbers from real activations
+ * (source: Vernique's CV, 2026-12). Replaces the earlier qualitative phrases.
  */
 export const PROOF = [
-  { label: 'Nationwide', body: 'Deployable in every major US market.' },
-  { label: 'Brand-trained', body: 'Every ambassador briefed on your brand specifically — never generic.' },
-  { label: 'Same-week content', body: 'Editorial selects within 48 hours of the activation.' },
-  { label: 'Boutique by design', body: 'Direct access to the team running your program — no tier-three coordinator.' },
+  {
+    value: '2,000+',
+    label: 'Guests in one day',
+    body: "Opening day at the Gorton's SXSW booth, one of the busiest on site.",
+  },
+  {
+    value: '500+',
+    label: 'Shoppers engaged',
+    body: 'On the Minor Figures roadshow through Whole Foods Market.',
+  },
+  {
+    value: `${BRANDS.length}`,
+    label: 'Brands represented',
+    body: 'Beverage, CPG, beauty, wellness, and family brands.',
+  },
+  {
+    value: 'EN · ES',
+    label: 'Bilingual teams',
+    body: 'English- and Spanish-speaking ambassadors on request.',
+  },
+];
+
+/**
+ * Founder profile for the /about page. Photos live in public/images/founder/
+ * (jpg + webp + avif trio, same as the gallery). `field` is the in-the-field
+ * strip under the bio. Alt text names a brand only where it is legible.
+ */
+export interface FounderPhoto {
+  src: string;
+  w: number;
+  h: number;
+  alt: string;
+}
+
+export const FOUNDER = {
+  name: 'Vernique Sibert',
+  role: 'Founder',
+  photo: {
+    src: '/images/founder/founder-01.jpg',
+    w: 660,
+    h: 880,
+    alt: 'Vernique Sibert, founder of Good Goddess Almighty, hosting an in-store wine tasting',
+  } as FounderPhoto,
+  field: [
+    {
+      src: '/images/founder/founder-02.jpg',
+      w: 1200,
+      h: 1600,
+      alt: 'Vernique in a Jameson jersey serving a tray of samples at a bar watch party',
+    },
+    {
+      src: '/images/founder/founder-03.jpg',
+      w: 1200,
+      h: 1600,
+      alt: 'Vernique with a tray of Gran Malo shots at a cocktail bar activation',
+    },
+    {
+      src: '/images/founder/founder-04.jpg',
+      w: 960,
+      h: 1280,
+      alt: 'Vernique with Señorita THC Margaritas at the Lone Star Rally in Galveston, Texas',
+    },
+    {
+      src: '/images/founder/founder-05.jpg',
+      w: 960,
+      h: 1280,
+      alt: 'Vernique at the Chérie Amour booth at an expo',
+    },
+  ] as FounderPhoto[],
+  bio: [
+    'Vernique Sibert founded Good Goddess Almighty. She has worked brand activations since 2016: sampling tables, retail roadshows, festival booths, family events, and college tailgates, for beverage, CPG, beauty, wellness, and family brands.',
+    'She knows the job because she has done the job. She has run on-site staff, scheduling, and morale, and kept activations moving through inventory shortages and overlapping events. That is the standard every GGA ambassador is trained to.',
+  ],
+  credentials: [
+    'In the field since 2016',
+    'Ran one of the busiest booths at SXSW',
+    'Leads staffing, scheduling, and on-site logistics',
+    'English and Spanish',
+  ],
+};
+
+/**
+ * Short case cards for /work. `image` is the src of a PORTFOLIO frame
+ * (looked up for dims + alt); null renders the stat as the visual.
+ * Facts are limited to what the CV and gallery captions state.
+ */
+export interface CaseStudy {
+  slug: string;
+  brand: string;
+  setting: string;
+  headline: string;
+  body: string;
+  result: string;
+  stat?: string;
+  image: string | null;
+}
+
+export const CASES: CaseStudy[] = [
+  {
+    slug: 'gortons-sxsw',
+    brand: "Gorton's",
+    setting: 'SXSW · Prize activation',
+    headline: 'One of the busiest booths at SXSW.',
+    body: 'A prize activation with merchandise, vouchers, and interactive moments, run through festival-scale crowds from the first hour.',
+    result: '2,000+ attendees engaged on opening day.',
+    stat: '2,000+',
+    image: null,
+  },
+  {
+    slug: 'minor-figures-whole-foods',
+    brand: 'Minor Figures',
+    setting: 'Whole Foods Market · Retail roadshow',
+    headline: 'Sampling that turned aisles into conversations.',
+    body: 'In-store sampling of Minor Figures Barista Oat on a Whole Foods roadshow, with ambassadors trained on the product and its story.',
+    result: '500+ consumers engaged.',
+    stat: '500+',
+    image: '/images/onsite/onsite-08.jpg',
+  },
+  {
+    slug: 'little-spoon-family',
+    brand: 'Little Spoon',
+    setting: 'Family festivals · Branded tent',
+    headline: 'Built for parents and kids at the same time.',
+    body: 'Parent- and child-friendly experiences at a branded tent, with sampling and a prize wheel that kept families at the table.',
+    result: 'Boosted subscription sign-ups and notification opt-ins.',
+    image: '/images/events/events-30.jpg',
+  },
+  {
+    slug: 'jameson-matchday',
+    brand: 'Jameson',
+    setting: 'Soccer watch parties · Bar patios',
+    headline: 'Matchday is bigger in Texas.',
+    body: 'Branded watch-party activations with samples, a target goal, patio games, and an ambassador on the mic keeping the energy up.',
+    result: 'A repeatable matchday format run across multiple venues.',
+    image: '/images/events/events-29.jpg',
+  },
 ];
 
 export const PROCESS = [

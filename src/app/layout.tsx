@@ -6,7 +6,7 @@ import './spotlight.css';
 import { V2Header } from '@/components/v2/V2Header';
 import { V2Footer } from '@/components/v2/V2Footer';
 import { StickyCta } from '@/components/v2/StickyCta';
-import { SITE } from '@/data/site';
+import { SITE, FOUNDER } from '@/data/site';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -107,6 +107,7 @@ const jsonLd = {
     postalCode: SITE.contact.address.postal,
     addressCountry: SITE.contact.address.country,
   },
+  founder: { '@type': 'Person', name: FOUNDER.name, jobTitle: FOUNDER.role },
   areaServed: { '@type': 'Country', name: 'United States' },
   knowsAbout: [
     'Brand ambassadors',

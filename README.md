@@ -1,6 +1,6 @@
 # Good Goddess Almighty — Website
 
-A boutique experiential marketing & brand ambassador firm. Modern editorial site built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion. Deployed on Railway.
+A boutique experiential marketing & brand ambassador firm. Modern editorial site built with Next.js 16, TypeScript, Tailwind CSS, and Framer Motion. Deployed on Railway.
 
 > Tagline preserved from the legacy brand: **Fearless creativity for forward-thinking brands. Stand out with us.**
 
@@ -8,7 +8,7 @@ A boutique experiential marketing & brand ambassador firm. Modern editorial site
 
 ## Tech stack
 
-- **[Next.js 15](https://nextjs.org/)** — App Router, Server Components, Image optimisation
+- **[Next.js 16](https://nextjs.org/)** — App Router, Server Components, Image optimisation
 - **TypeScript** (strict)
 - **Tailwind CSS 3** — design tokens defined in `tailwind.config.ts`
 - **Framer Motion** — scroll reveals, lightbox, marquee (respects `prefers-reduced-motion`)
@@ -21,7 +21,7 @@ A boutique experiential marketing & brand ambassador firm. Modern editorial site
 ## Local development
 
 ```bash
-# Node 18.18+ recommended
+# Node 20.9+ required
 npm install
 cp .env.example .env.local   # optional — only needed if wiring the contact form
 npm run dev                  # → http://localhost:3000
@@ -34,7 +34,7 @@ npm run dev                  # → http://localhost:3000
 | `npm run dev`   | Start the Next.js dev server on port 3000          |
 | `npm run build` | Production build                                   |
 | `npm run start` | Start the production server on `$PORT` (or 3000)   |
-| `npm run lint`  | Run `next lint` (ESLint with `next/core-web-vitals`) |
+| `npm run lint`  | ESLint with `next/core-web-vitals` |
 
 ---
 

@@ -46,6 +46,7 @@ export function AboutTriptych() {
   const [items, setItems] = useState<PortfolioItem[] | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the random pick must happen in the browser, after the empty frames render
     setItems(pickThree());
   }, []);
 

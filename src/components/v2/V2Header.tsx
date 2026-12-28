@@ -23,6 +23,7 @@ export function V2Header() {
 
   // Close menu on route change
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the menu closes once, when the page changes
     setOpen(false);
   }, [pathname]);
 

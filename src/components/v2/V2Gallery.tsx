@@ -132,6 +132,7 @@ export function V2Gallery() {
   // deep in the page (sticky bar), bring them back to the top of the grid
   // so the freshly filtered set starts in view.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the lightbox closes once, when the filter changes
     setOpen(null);
     if (prevFilter.current === filter) return;
     prevFilter.current = filter;

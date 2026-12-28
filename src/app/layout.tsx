@@ -127,7 +127,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${sans.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${fraunces.variable} ${sans.variable}`}>
       <body className="v2 min-h-screen bg-ink text-ivory-50 antialiased">
         <a
           href="#main"
